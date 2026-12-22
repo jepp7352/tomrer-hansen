@@ -1,0 +1,310 @@
+/* =====================================================
+   LEKTION 2: CSS
+   En CSS-regel består altid af tre dele:
+
+     vælger {            ← HVILKE elementer?
+       egenskab: værdi;  ← HVAD skal ændres, og til HVAD?
+     }
+
+   Vælgere du møder her:
+     body      → alle <body>-tags     (tag-navn)
+     .knap     → alt med class="knap" (punktum = class)
+     #kontakt  → id="kontakt"         (hash = id)
+     header a  → <a> der ligger INDE I <header>
+   ===================================================== */
+
+/* ---------- 1. FARVER OG SKRIFT (brandet) ----------
+   Variabler: definér en farve ÉN gang, brug den overalt.
+   Skift en værdi her, og hele siden ændrer sig. */
+:root {
+  /* Tømrer Hansen skovgrønne + orange farver */
+  --farve-primaer: #2c4a08; /* mørk grøn: header, overskrifter */
+  --farve-accent: #b35507; /* orange: knapper, det der skal klikkes på */
+  --farve-lys: #f0ffe0; /* lysere grøn: baggrunde */
+  --farve-tekst: #2b2b2b; /* næsten sort: brødtekst */
+  --farve-kant: #3bad2f; /* mellemgrøn: kanter om kort */
+  --farve-footer: #c3e3a3; /* lidt mørkere end "mellemgrøn" for kontrast */
+
+  /* SKRIFT: en "font stack" er en liste. Browseren bruger den
+     første skrift, computeren har, og går videre hvis den mangler.
+     Det sidste ord (serif / sans-serif) er nødudgangen. */
+  --skrift-tekst: system-ui, "Segoe UI", Roboto, sans-serif;
+  /* Kraftige overskrifter til tømrer. Georgia er 2. pirioritet og virker næsten på alt. Serif er nødløsning. */
+  --skrift-overskrift: Rockwell, Georgia, serif;
+}
+
+/* ---------- 2. GRUNDLAG ---------- */
+
+/* box-sizing: border-box betyder: når jeg siger width: 300px,
+   så ER boksen 300px, inklusiv padding og kant. Uden det bliver
+   boksen bredere end du har bedt om. Alle professionelle sider gør dette. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* browseren giver ellers 8px kant rundt om alt */
+  font-family: var(--skrift-tekst); /* brødtekst: let at læse */
+  line-height: 1.6; /* luft mellem linjerne = lettere at læse */
+  color: var(--farve-tekst); /* var(...) henter variablen fra :root */
+}
+
+/* ---------- 3. HEADER ---------- */
+header {
+  display: flex; /* læg børnene (logo + nav) på række */
+  justify-content: space-between; /* logo til venstre, menu til højre */
+  align-items: center; /* centrér lodret */
+  padding: 1rem 2rem; /* 1rem top/bund, 2rem venstre/højre */
+  background: var(--farve-primaer);
+}
+header a {
+  color: #fff;
+  text-decoration: none; /* fjern understregning */
+  margin-left: 1rem; /* afstand mellem menupunkter */
+}
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-left: 0;
+}
+
+/* ---------- 4. SEKTIONER ----------
+   max-width + margin: 0 auto = indholdet bliver aldrig bredere end
+   1000px og står centreret. Lange linjer er svære at læse. */
+section {
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--farve-primaer);
+  font-family: var(--skrift-overskrift);
+  line-height: 1.2;
+}
+
+/* ---------- 5. HERO ---------- */
+.hero {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- 6. KNAP ---------- */
+.knap {
+  display: inline-block;
+  /* inline, men må have padding som en boks */
+  padding: 0.8rem 1.6rem;
+  background: var(--farve-accent);
+  color: #fff;
+  border-radius: 6px; /* runde hjørner */
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.15s; /* gør ændringen blød i stedet for hoppende */
+}
+.knap:hover {
+  transform: translateY(-2px);
+} /* :hover = når musen er over */
+
+/* ---------- 7. YDELSES-KORT ----------
+   Grid: "lav så mange kolonner der kan være, hver mindst 220px bred".
+   Derfor står kortene på række på computer og under hinanden på mobil. */
+.kort-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.kort {
+  padding: 1.5rem;
+  border: 1px solid var(--farve-kant);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ---------- 7b. GALLERI (LEKTION 3) ----------
+   To værktøjer til layout:
+
+   FLEXBOX  (display: flex)  → ÉN retning: en række ELLER en kolonne.
+            Godt til: header, menuer, knapper ved siden af hinanden.
+            Du har allerede brugt det: se "header" ovenfor.
+
+   GRID     (display: grid)  → TO retninger: rækker OG kolonner.
+            Godt til: gallerier, kort, hele sidelayouts.
+            Du har allerede brugt det: se ".kort-liste".
+
+   Grid-ord du skal bruge:
+     grid-template-columns: 1fr 1fr 1fr;   → tre lige brede kolonner
+                                             (fr = "en brøkdel af pladsen")
+     repeat(3, 1fr)                         → samme, bare kortere skrevet
+     gap: 1rem;                             → afstand mellem felterne
+     grid-column: span 2;                   → (på et barn) fyld 2 kolonner */
+
+.galleri {
+  /* TO galleriets grid har kasser på samme størrelse, som kortene for at skabe symmetri. */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.stor {
+  grid-column: span 2;
+  grid-row: span 2;
+  display: flex; /* billede + tekst som en lodret stak ... */
+  flex-direction: column; /* ... så billedet kan vokse i højden */
+}
+.stor .billede {
+  aspect-ratio: auto;
+  flex: 1;
+  min-height: 0; /* lad billedet krympe/vokse frit i flex-stakken */
+  /* aspect-ratio gør, at den ikke er tvunget 4/3 format og flex gør, at den fylder hele flex-stakken.  */
+}
+
+.projekt {
+  margin: 0;
+} /* <figure> har margin som standard */
+
+.billede {
+  display: block; /* <img> er inline som standard → lille luft under */
+  width: 100%; /* fyld kolonnen ud */
+  height: auto;
+  aspect-ratio: 4 / 3; /* altid 4:3, uanset bredde */
+  object-fit: cover; /* beskær pænt i stedet for at strække */
+  border-radius: 8px;
+  background: var(--farve-lys); /* vises mens billedet loader */
+}
+
+figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- 8. KONTAKT ----------
+   BOX MODEL: hvert element er en kasse med fire lag, indefra og ud:
+
+     ┌──────────── margin ────────────┐   ← luft UDENFOR (gennemsigtig)
+     │ ┌────────── border ──────────┐ │   ← kanten
+     │ │ ┌──────── padding ───────┐ │ │   ← luft INDENFOR (får baggrundsfarve)
+     │ │ │        indhold         │ │ │
+     │ │ └────────────────────────┘ │ │
+     │ └────────────────────────────┘ │
+     └────────────────────────────────┘
+
+   Tommelfingerregel:
+     padding = afstand mellem kanten og indholdet  ("polstring")
+     margin  = afstand mellem denne kasse og naboerne
+
+   Værdier: 1 tal = alle sider, 2 tal = top/bund venstre/højre.
+   rem = gange skriftstørrelsen (1rem ≈ 16px). Bruges i stedet for px,
+   så afstandene vokser med, hvis brugeren har stor skrift. */
+#kontakt {
+  /* kontaktboksen er centreret og skabt kontrast med kant. */
+  background: var(--farve-lys);
+  padding: 3rem;
+  border-radius: 12px;
+  text-align: center;
+  margin: 2rem auto;
+}
+.kontakt-info {
+  border: 1px solid var(--farve-kant);
+  padding: 1rem;
+  border-radius: 12px;
+  display: inline-block;
+}
+.kontakt-info .knap {
+  width: 100%;
+}
+/* ---------- 8b. KONTAKTFORMULAR (LEKTION 5) ---------- */
+.kontaktformular {
+  max-width: 500px; /* formularer må ikke være for brede: svære at udfylde */
+  margin: 2.5rem auto 0; /* centreret, med luft over */
+  text-align: left; /* #kontakt centrerer tekst, men felter læses bedst venstrestillet */
+  display: grid; /* grid med kun én kolonne = en pæn stak ... */
+  gap: 1rem; /* ... med ens afstand mellem alle felter */
+}
+.kontaktformular h3 {
+  margin: 0;
+}
+
+.felt {
+  display: flex;
+  flex-direction: column; /* label OVER feltet (bedst på mobil) */
+  gap: 0.3rem;
+}
+.felt label {
+  font-weight: bold;
+}
+
+/* Vælgere adskilt af komma = samme regel til flere elementer */
+.felt input,
+.felt textarea,
+.felt select {
+  font: inherit; /* formularfelter arver IKKE sidens skrift af sig selv */
+  padding: 0.7rem;
+  border: 1px solid var(--farve-kant);
+  border-radius: 6px;
+  background: #fff;
+}
+.felt textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* :focus = feltet man skriver i lige nu. Skal ALTID være tydeligt (tastaturbrugere). */
+.felt input:focus,
+.felt textarea:focus,
+.felt select:focus {
+  outline: 3px solid var(--farve-accent);
+  outline-offset: 1px;
+}
+
+.kontaktformular .knap {
+  border: none; /* <button> har en grå kant som standard */
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer; /* hånd-ikon ved musen */
+  justify-self: start; /* knappen fylder ikke hele bredden af grid'et */
+}
+
+/* ---------- 9. FOOTER ---------- */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--farve-footer);
+  font-size: 0.9rem;
+  border-radius: 12px;
+}
+
+/* ---------- 10. MOBIL (LEKTION 4) ----------
+   En MEDIA QUERY er en "hvis"-blok i CSS:
+
+     @media (max-width: 600px) {
+       ... regler her gælder KUN når skærmen er 600px eller smallere ...
+     }
+
+   Reglerne indeni overskriver reglerne ovenfor (de står sidst i filen).
+   Du skriver almindelige regler inde i blokken, præcis som du plejer.
+
+   Typiske bredder:  mobil ≈ 360-430px · tablet ≈ 768px · computer ≥ 1024px */
+@media (max-width: 600px) {
+  /*  .stor gør at stort billede bliver mindre. header gør at øverste står i kolonne og ikke række. .hero og h1. gør at overskriften står i 2 linjer og ikke 3, samt mindsker afstande. */
+  .stor {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  header {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero {
+    padding: 3rem 1rem;
+  }
+}

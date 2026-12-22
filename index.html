@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <!-- <head> er information OM siden. Den ses ikke direkte, men browsere og Google læser den. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tømrer Hansen | Tømrer i Aarhus</title>
+  <meta name="description" content="Tømrer Hansen udfører tilbygninger, tagarbejde og nye vinduer i Aarhus og omegn. Ring for et gratis tilbud.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER: toppen af siden. Logo + navigation. -->
+  <header>
+    <a href="#" class="logo">Tømrer Hansen</a>
+    <nav>
+      <a href="#ydelser">Ydelser</a>
+      <a href="#projekter">Projekter</a>
+      <a href="#om">Om os</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- MAIN: selve indholdet. Der må kun være én <main> per side. -->
+  <main>
+
+    <!-- HERO: det første kunden ser. Skal svare på: Hvem er I? Hvad laver I? Hvad gør jeg nu? -->
+    <section class="hero">
+      <h1>Solidt tømrerarbejde i Aarhus</h1>
+      <p>Tilbygninger, tag og vinduer. Over 20 års erfaring.</p>
+      <a href="tel:+4512345678" class="knap">Ring 12 34 56 78</a>
+    </section>
+
+    <section id="ydelser">
+      <h2>Det kan vi hjælpe med</h2>
+      <div class="kort-liste">
+        <article class="kort">
+          <h3>Tilbygninger</h3>
+          <p>Mere plads til familien, fra tegning til færdigt byggeri.</p>
+        </article>
+        <article class="kort">
+          <h3>Tagarbejde</h3>
+          <p>Nyt tag, reparationer og efterisolering.</p>
+        </article>
+        <article class="kort">
+          <h3>Vinduer og døre</h3>
+          <p>Udskiftning og montering af energivenlige vinduer.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LEKTION 4: GALLERI MED BILLEDER
+         <img> har ingen slut-tag. De vigtige attributter:
+           src     = hvor billedet ligger (her: mappen "billeder")
+           alt     = beskrivelse til blinde og til Google. Beskriv hvad man SER.
+           width/height = billedets format, så siden ikke "hopper" mens det loader
+           loading="lazy" = hent først billedet når brugeren scroller hen til det
+         Rigtige kunder: brug JPG/WebP-fotos, max ca. 200 KB pr. billede. -->
+    <section id="projekter">
+      <h2>Udvalgte projekter</h2>
+      <div class="galleri">
+        <figure class="projekt stor">
+          <img class="billede" src="billeder/tilbygning.svg" width="800" height="600" loading="lazy"
+               alt="Hvidt murstenshus med ny tilbygning i lyst træ og store vinduer">
+          <figcaption>Tilbygning i Risskov, 35 m²</figcaption>
+        </figure>
+        <figure class="projekt">
+          <img class="billede" src="billeder/tag.svg" width="800" height="600" loading="lazy"
+               alt="Nyt mørkegråt tag på et parcelhus">
+          <figcaption>Nyt tag i Viby</figcaption>
+        </figure>
+        <figure class="projekt">
+          <img class="billede" src="billeder/terrasse.svg" width="800" height="600" loading="lazy"
+               alt="Træterrasse i haven med havebord">
+          <figcaption>Terrasse i Lystrup</figcaption>
+        </figure>
+        <figure class="projekt">
+          <img class="billede" src="billeder/vinduer.svg" width="800" height="600" loading="lazy"
+               alt="To nye hvide vinduer i en rød murstensfacade">
+          <figcaption>Vinduer i Højbjerg</figcaption>
+        </figure>
+        <figure class="projekt">
+          <img class="billede" src="billeder/carport.svg" width="800" height="600" loading="lazy"
+               alt="Carport med træstolper og fladt tag over en bil">
+          <figcaption>Carport i Brabrand</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="om">
+      <h2>Om Tømrer Hansen</h2>
+      <p>Vi er et lille firma med tre faste tømrere. Vi holder hvad vi lover, og vi rydder op efter os.</p>
+    </section>
+
+    <section id="kontakt">
+      <h2>Kontakt os</h2>
+      <div class="kontakt-info">
+      <p><a href="tel:+4512345678" class="knap">Telefon</a></p>
+      <p><a href="mailto:jeg@gmail.com" class="knap">E-mail</a></p>    
+      <p><strong>Vi tales ved!</strong></p> 
+      </div>
+
+      <!-- LEKTION 5: KONTAKTFORMULAR
+           <form>   = selve formularen. action = hvor data sendes hen (vi sætter det op i lektion 14).
+           <label>  = teksten over feltet. for="navn" kobler den til feltet med id="navn".
+                      Klik på teksten → markøren hopper ind i feltet. Skærmlæsere læser den op.
+           <input>  = et felt. type bestemmer HVILKET slags felt (og hvilket tastatur mobilen viser).
+           name     = navnet feltet får, når data sendes. Uden name bliver feltet IKKE sendt.
+           required = feltet skal udfyldes, ellers stopper browseren og viser en besked. -->
+      <form class="kontaktformular" action="#" method="post">
+        <h3>Eller beskriv din opgave</h3>
+
+        <div class="felt">
+          <label for="navn">Navn</label>
+          <input type="text" id="navn" name="navn" autocomplete="name" required>
+        </div>
+
+        <div class="felt">
+          <label for="telefon">Telefon</label>
+          <input type="tel" id="telefon" name="telefon" autocomplete="tel" required>
+        </div>
+        <div class="felt">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="felt">
+          <label for="beskrivelse">Beskrivelse</label>
+          <textarea id="beskrivelse" name="beskrivelse"></textarea>
+        </div>
+
+        <button type="submit" class="knap">Send forespørgsel</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Tømrer Hansen · CVR 12345678</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+# .gitignore = filer og mapper, Git skal IGNORERE (aldrig gemme eller sende til GitHub).
+# Én linje pr. fil eller mappe. Linjer med # er kommentarer.
+#
+# Husk: Alt, der kommer med i Git, kan ende på GitHub og
+# på den live hjemmeside. Spørg for hver fil: "Må kunden og
+# alle andre se den her?"
+
+# Systemfiler, som Windows og macOS selv laver
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# VS Code's personlige indstillinger
+.vscode/
+
+KUNDEBRIEF.md
