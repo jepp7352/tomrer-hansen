@@ -308,3 +308,178 @@ footer {
     padding: 3rem 1rem;
   }
 }
+/* ---------- 11. ØVESIDE-BJÆLKE ---------- */
+.oeveside {
+  margin:0%;              /* ingen luft udenom */
+  padding: 0.75rem 1rem;
+  background: #1a2410;       /* næsten sort grøn */
+  color:#fff;               /* hvid tekst */
+  text-align: center;
+}
+/* ---------- 12. TOP MED FOTO ---------- */
+main .hero {
+  display: grid;
+  max-width: none; padding: 0;
+  text-align: left; color: #fff;
+  background: #22380a;
+}
+.hero-tekst { padding: 2.5rem 1.25rem; }
+.hero h1 { margin: 0 0 1rem; color: #fff; font-size: clamp(2.1rem, 5.5vw, 4.25rem); line-height: 1.05; }
+.hero p { font-size: 1.2rem; }
+.hero-foto {
+  order:-1;                                   /* på mobil: fotoet før teksten */
+  display: block; width: 100%; height: 100%;
+  aspect-ratio: 4 / 3; object-fit:cover;         /* fyld feltet uden at strække billedet */
+  object-position: 80% 50%;   /* vis højre side af billedet, hvor tømreren står */
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);      /* skrå kant forneden */
+}
+
+@media (min-width: 768px) {
+  header { padding-inline: max(2rem, calc((100% - 72rem) / 2)); }
+  main .hero { grid-template-columns: 1fr 1fr; align-items: center; min-height: 34rem; }
+  .hero-tekst { padding: 3rem 1rem 3rem max(2rem, calc((100vw - 72rem) / 2)); }
+  .hero-foto {
+    order: 0; aspect-ratio: auto; min-height: 34rem;
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);   /* skrå kant til venstre */
+  }
+}
+/* ---------- 13. TOMMESTOK ---------- */
+.tommestok {
+  position: sticky; top: 0; z-index: 5;            /* bliver hængende øverst, når man ruller */
+  height: 22px; margin-bottom: -22px;            /* ligger oven på billedet uden at tage plads */
+  background:
+    repeating-linear-gradient(90deg, #17240a 0 2px, transparent 2px 100px),                       /* lange streger */
+    repeating-linear-gradient(90deg, #17240a 0 1px, transparent 1px 10px) 0 0 / 100% 40% no-repeat,   /* korte streger */
+    #f2c230;                                     /* gul */
+}
+@keyframes maal {
+  from { clip-path: inset(0 92% 0 0); }          /* næsten foldet sammen */
+  to { clip-path: inset(0 0 0 0); }              /* helt foldet ud */
+}
+@supports (animation-timeline: scroll()) {
+  .tommestok { animation: maal linear both; animation-timeline: scroll(); }   /* navnet på animationen ovenfor */
+}
+html { scroll-padding-top: 2rem; }
+/* ---------- 14. YDELSER MED STORE TAL ---------- */
+.ydelser { list-style:none; margin: 0; padding: 0; counter-reset: ydelse; }   /* fjern de små standardtal */
+.ydelser li {
+  counter-increment: ydelse;                     /* tæl én op for hvert punkt */
+  display: grid; grid-template-columns: 4rem 1fr; column-gap: 1rem;
+  padding: 1.75rem 0;
+  border-top: 3px solid var(--farve-primaer);   /* streg OVER hvert punkt */
+}
+.ydelser li::before {
+  content: counter(ydelse);                        /* skriv tallet: samme navn som ovenfor */
+  grid-row: 1 / 3;
+  font: bold 3.5rem/1 var(--skrift-overskrift);
+  color: var(--farve-accent);
+}
+.ydelser h3 { margin: 0; font-size: 1.6rem; }
+.ydelser p { margin: 0.25rem 0 0; }
+
+@media (min-width: 768px) {
+  .ydelser li { grid-template-columns: 6rem 1fr 1.2fr; align-items: center; }
+  .ydelser li::before { grid-row: auto; }
+}
+
+/* ---------- 15. ALT FLUGTER MED LOGOET ---------- */
+main section { max-width: 76rem; }               /* 72rem indhold + 2rem luft i hver side */
+#kontakt { max-width: 72rem; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; }   /* menuen i midten på mobil */
+@media (min-width: 768px) {
+  .galleri { grid-template-columns: repeat(3, 1fr); }              /* så der ikke kommer et hul */
+}
+/* ---------- 16. KONTAKT OG FOOTER ---------- */
+#kontakt {
+  display: grid; gap: 2rem;
+  padding: 2.5rem 1.25rem;
+  text-align: left;
+  border-radius: 0;
+  border-top: 6px solid var(--farve-accent);
+}
+.kontakt-info { border: none; padding: 0; }
+.kontakt-info h2 { margin-top: 0; }
+.kontakt-info .knap { width: auto; }
+.kontaktformular { width: 100%; margin: 0; }
+
+footer {
+  display: grid; gap: 1rem;
+  padding: 2.5rem 1.25rem;
+  background: #1a2410; color:#fff;              /* hvid tekst */
+  text-align: left;
+  border-radius: 0;
+}
+footer p { margin: 0; }
+footer a { color: #fff; }
+
+@media (min-width: 768px) {
+  #kontakt { grid-template-columns: 1fr 1.2fr; gap: 4rem; padding: 3.5rem; }
+  footer {
+    grid-template-columns: 1fr auto 1fr;   /* lige brede sider, ikonerne i midten */  /* antal kolonner i footeren */
+    justify-content: space-between;
+    padding-inline: max(2rem, calc((100% - 72rem) / 2));
+  }
+}
+/* ---------- 17. PROJEKTER MED FOTOS ---------- */
+.billede { border-radius: 0; }                   /* skarpe hjørner som resten af siden */
+.projekt { overflow:hidden; }                     /* skjul det, der stikker uden for kassen */
+.projekt .billede { transition: transform 0.4s; }
+figcaption { position: relative; margin: 0; padding: 0.75rem 0; background: #fff; font-weight: bold; }
+.projekt:hover .billede { transform:scale(1.04); }   /* billedet vokser en smule */
+
+@media (min-width: 768px) {
+  .stor { grid-column: 1 / -1; grid-row: auto; }     /* fra første til sidste kolonne */
+  .stor .billede { flex: none; aspect-ratio: 21 / 9; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projekt:hover .billede { transform: none; }
+}
+/* ---------- 18. OM OS ---------- */
+#om {
+  display: grid; gap: 2rem;
+  max-width:none;                               /* ingen grænse: baggrunden går helt ud til kanten */
+  padding: 3.5rem 1.25rem;
+  color: #fff;
+  /* ternet papir: to tynde streger, der gentages for hver 40px */
+  background:
+    linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px) 0 0 / 40px 40px,
+    #22380a;
+}
+#om h2 { margin-top: 0; color: #fff; font-size: 2rem; }
+.om-tekst p { max-width: 36rem; font-size: 1.1rem; }
+
+.loefter { list-style: none; margin: 0; padding: 0; }
+.loefter li { padding: 0.9rem 0 0.9rem 1.25rem; border-left: 4px solid #f2c230; }   /* gul streg til venstre */
+.loefter li + li { margin-top: 0.75rem; }        /* luft mellem punkterne, men ikke over det første */
+.loefter strong { display: block; font-size: 1.15rem; }
+
+.fakta {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;   /* antal tal */
+  margin: 0; padding-top: 2rem;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+}
+.fakta div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }   /* tallet øverst */
+.fakta dd { margin: 0; font: bold clamp(1.8rem, 6vw, 3.5rem)/1.1 var(--skrift-overskrift); color: #f2c230; }
+
+@media (min-width: 768px) {
+  #om { grid-template-columns: 1.2fr 1fr; gap: 3rem 4rem; padding: 5rem max(2rem, calc((100% - 72rem) / 2)); }
+  .fakta { grid-column: 1 / -1; }                /* tallene fylder hele bredden */
+}
+#kontakt { margin-top: 4rem; }
+/* ---------- 19. IKONER I FOOTEREN ---------- */
+.footer-ikoner { display: flex; gap: 0.75rem; }
+.footer-ikoner a {
+  display: grid; place-items:center;              /* ikonet midt i firkanten */
+  width: 3rem; height: 3rem;
+  background: var(--farve-accent);                         /* den orange farve: se navnet i :root */
+  border-radius: 6px;
+  transition: transform 0.15s;
+}
+.footer-ikoner svg { width: 1.4rem; height: 1.4rem; fill: #fff; }
+.footer-ikoner a:hover { transform: translateY(-2px); }
+
+@media (min-width: 768px) {
+  footer { align-items: center; }
+  footer p:last-child { text-align: right; }   /* CVR flugter med højre kant */
+}

@@ -5,10 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tømrer Hansen | Tømrer i Aarhus</title>
+  <meta name="robots" content="noindex">
   <meta name="description" content="Tømrer Hansen udfører tilbygninger, tagarbejde og nye vinduer i Aarhus og omegn. Ring for et gratis tilbud.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<p class="oeveside">Øveside: Tømrer Hansen er ikke et rigtigt firma. Formularen, telefon og e-mail virker ikke. Billeder lavet med AI.</p>
 
   <!-- HEADER: toppen af siden. Logo + navigation. -->
   <header>
@@ -20,33 +22,28 @@
       <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
+  <div class="tommestok" aria-hidden="true"></div>
 
   <!-- MAIN: selve indholdet. Der må kun være én <main> per side. -->
   <main>
 
     <!-- HERO: det første kunden ser. Skal svare på: Hvem er I? Hvad laver I? Hvad gør jeg nu? -->
     <section class="hero">
-      <h1>Solidt tømrerarbejde i Aarhus</h1>
-      <p>Tilbygninger, tag og vinduer. Over 20 års erfaring.</p>
-      <a href="tel:+4512345678" class="knap">Ring 12 34 56 78</a>
-    </section>
+  <div class="hero-tekst">
+    <h1>Solidt tømrerarbejde i&nbsp;Aarhus</h1>
+    <p>Tilbygninger, tag og vinduer. Over 20 års erfaring.</p>
+    <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
+  </div>
+  <img class="hero-foto" src="billeder/hero.jpg" width="1600" height="900" alt="Tømrer Hansen der måler op i et byggeprojekt af et træhus ned til en sø.">
+</section>
 
     <section id="ydelser">
       <h2>Det kan vi hjælpe med</h2>
-      <div class="kort-liste">
-        <article class="kort">
-          <h3>Tilbygninger</h3>
-          <p>Mere plads til familien, fra tegning til færdigt byggeri.</p>
-        </article>
-        <article class="kort">
-          <h3>Tagarbejde</h3>
-          <p>Nyt tag, reparationer og efterisolering.</p>
-        </article>
-        <article class="kort">
-          <h3>Vinduer og døre</h3>
-          <p>Udskiftning og montering af energivenlige vinduer.</p>
-        </article>
-      </div>
+      <ol class="ydelser">
+  <li><h3>Tilbygninger</h3><p>Mere plads til familien, fra tegning til færdigt byggeri.</p></li>
+  <li><h3>Tagarbejde</h3><p>Nyt tag, reparationer og efterisolering.</p></li>
+  <li><h3>Vinduer og døre</h3><p>Udskiftning og montering af energivenlige vinduer.</p></li>
+</ol>
     </section>
 
     <!-- LEKTION 4: GALLERI MED BILLEDER
@@ -59,46 +56,50 @@
     <section id="projekter">
       <h2>Udvalgte projekter</h2>
       <div class="galleri">
-        <figure class="projekt stor">
-          <img class="billede" src="billeder/tilbygning.svg" width="800" height="600" loading="lazy"
-               alt="Hvidt murstenshus med ny tilbygning i lyst træ og store vinduer">
-          <figcaption>Tilbygning i Risskov, 35 m²</figcaption>
-        </figure>
-        <figure class="projekt">
-          <img class="billede" src="billeder/tag.svg" width="800" height="600" loading="lazy"
-               alt="Nyt mørkegråt tag på et parcelhus">
-          <figcaption>Nyt tag i Viby</figcaption>
-        </figure>
-        <figure class="projekt">
-          <img class="billede" src="billeder/terrasse.svg" width="800" height="600" loading="lazy"
-               alt="Træterrasse i haven med havebord">
-          <figcaption>Terrasse i Lystrup</figcaption>
-        </figure>
-        <figure class="projekt">
-          <img class="billede" src="billeder/vinduer.svg" width="800" height="600" loading="lazy"
-               alt="To nye hvide vinduer i en rød murstensfacade">
-          <figcaption>Vinduer i Højbjerg</figcaption>
-        </figure>
-        <figure class="projekt">
-          <img class="billede" src="billeder/carport.svg" width="800" height="600" loading="lazy"
-               alt="Carport med træstolper og fladt tag over en bil">
-          <figcaption>Carport i Brabrand</figcaption>
-        </figure>
-      </div>
+  <figure class="projekt stor">
+    <img class="billede" src="billeder/tilbygning.jpg" width="1600" height="900" loading="lazy" alt="Hvidt murstenshus med en ny tilbygning i træ og store vinduer ud mod haven">
+    <figcaption>Tilbygning i Risskov, 35 m²</figcaption>
+  </figure>
+  <figure class="projekt">
+    <img class="billede" src="billeder/tag.jpg" width="1000" height="562" loading="lazy" alt="To tømrere med hjelm og sele lægger nyt mørkegråt tag på et rødt træhus">
+    <figcaption>Nyt tag i Viby</figcaption>
+  </figure>
+  <figure class="projekt">
+    <img class="billede" src="billeder/vinduer.jpg" width="1000" height="562" loading="lazy" alt="Tømrer monterer et hvidt vindue i en rød murstensvæg">
+    <figcaption>Vinduer i Højbjerg</figcaption>
+  </figure>
+  <figure class="projekt">
+    <img class="billede" src="billeder/terrasse.jpg" width="1000" height="562" loading="lazy" alt="Ny træterrasse med havebord og stole ved solnedgang">
+    <figcaption>Terrasse i Lystrup</figcaption>
+  </figure>
+</div>
     </section>
 
-    <section id="om">
-      <h2>Om Tømrer Hansen</h2>
-      <p>Vi er et lille firma med tre faste tømrere. Vi holder hvad vi lover, og vi rydder op efter os.</p>
-    </section>
+   <section id="om">
+  <div class="om-tekst">
+    <h2>Om Tømrer Hansen</h2>
+    <p>Vi er et lille firma med tre faste tømrere. Du taler med den samme tømrer fra første besøg, til den sidste skrue sidder.</p>
+    <p>Det er dit hjem, vi arbejder i. Derfor kommer vi til tiden, siger til, hvis noget ændrer sig, og rydder op efter os hver dag.</p>
+  </div>
+  <ul class="loefter">
+    <li><strong>Én fast tømrer</strong> Du ved altid, hvem du skal ringe til.</li>
+    <li><strong>En aftalt pris</strong> Du kender prisen, før vi går i gang.</li>
+    <li><strong>Ryddet op hver dag</strong> Du skal kunne bo i huset imens.</li>
+  </ul>
+  <dl class="fakta">
+    <div><dt>års erfaring</dt><dd>20+</dd></div>
+    <div><dt>faste tømrere</dt><dd>3</dd></div>
+    <div><dt>for et tilbud</dt><dd>0 kr.</dd></div>
+  </dl>
+</section>
 
     <section id="kontakt">
-      <h2>Kontakt os</h2>
-      <div class="kontakt-info">
-      <p><a href="tel:+4512345678" class="knap">Telefon</a></p>
-      <p><a href="mailto:jeg@gmail.com" class="knap">E-mail</a></p>    
-      <p><strong>Vi tales ved!</strong></p> 
-      </div>
+     <div class="kontakt-info">
+  <h2>Kontakt os</h2>
+  <p>Ring, eller beskriv din opgave her på siden. Så aftaler vi en tid, hvor vi kan komme forbi og se på den.</p>
+  <p><a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a></p>
+  <p><a href="mailto:kontakt@example.com" class="knap">kontakt@example.com</a></p>
+</div>
 
       <!-- LEKTION 5: KONTAKTFORMULAR
            <form>   = selve formularen. action = hvor data sendes hen (vi sætter det op i lektion 14).
@@ -128,15 +129,20 @@
           <textarea id="beskrivelse" name="beskrivelse"></textarea>
         </div>
 
-        <button type="submit" class="knap">Send forespørgsel</button>
+        <button type="button" class="knap">Send forespørgsel</button>
       </form>
     </section>
 
   </main>
 
   <footer>
-    <p>© 2026 Tømrer Hansen · CVR 12345678</p>
-  </footer>
+  <p><strong>Tømrer Hansen</strong><br>Tilbygninger, tag og vinduer i Aarhus</p>
+ <div class="footer-ikoner">
+  <a href="tel:+4500000000" aria-label="Ring til 00 00 00 00" title="Ring til 00 00 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></a>
+  <a href="mailto:kontakt@example.com" aria-label="Skriv til kontakt@example.com" title="Skriv til kontakt@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></a>
+</div>
+  <p>CVR 00000000<br>&copy; 2026 Tømrer Hansen</p>
+</footer>
 
 </body>
 </html>
