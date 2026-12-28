@@ -483,3 +483,41 @@ figcaption { position: relative; margin: 0; padding: 0.75rem 0; background: #fff
   footer { align-items: center; }
   footer p:last-child { text-align: right; }   /* CVR flugter med højre kant */
 }
+/* ---------- 20. HEADER MED HUS ---------- */
+header {
+  display: grid;
+  grid-template-columns: repeat(4, auto);     /* mobil: én kolonne til hvert menupunkt */
+  justify-content: space-around; align-items: center;
+  padding: 0.75rem 1rem 0;
+  background: #fff;
+}
+nav { display: contents; }                       /* linkene lægger sig direkte i headerens grid */
+nav a {
+  grid-row: 1;
+  margin: 0; padding: 0.5rem 0;
+  color: var(--farve-primaer);
+  font: bold 1.05rem var(--skrift-overskrift);
+  border-bottom: 3px solid transparent;          /* usynlig streg, så intet hopper ved hover */
+}
+nav a:hover { border-color: var(--farve-accent); }
+
+.logo {
+  grid-column: 1 / -1; grid-row: 2;              /* mobil: huset står under menuen */
+  justify-self: center;
+  margin: 0.5rem 0 -1px; padding: 3rem 2.75rem 0.9rem;
+  background: #22380a;                           /* samme grønne som feltet under */
+  font: bold 1.7rem/1 var(--skrift-overskrift);
+  text-align: center;
+  clip-path: polygon(50% 0, 100% 46%, 93% 46%, 93% 100%, 7% 100%, 7% 46%, 0 46%);   /* klip til et hus */
+}
+.logo small { display: block; font-size: 0.55em; letter-spacing: 0.12em; }
+
+@media (min-width: 768px) {
+  header {
+    grid-template-columns: 1fr 1fr auto 1fr 1fr;   /* to links, hus, to links */
+    justify-items: center;
+    padding: 0.75rem max(2rem, calc((100% - 72rem) / 2)) 0;
+  }
+  .logo { grid-column:3; grid-row: 1; margin-top: 0; padding: 3.5rem 3.5rem 1.1rem; font-size: 2.1rem; }   /* hvilken kolonne er den midterste? */
+  nav a { margin-top: 2rem; font-size: 1.15rem; }
+}
