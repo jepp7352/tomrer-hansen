@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt Tømrer Hansen i Aarhus</title>
+  <meta name="description" content="Ring til Tømrer Hansen på 00 00 00 00, eller beskriv din opgave i formularen. Så aftaler vi en tid, hvor vi kan komme forbi i Aarhus eller omegn.">
+  <meta name="robots" content="noindex"> <!-- fjernes ved lancering -->
+  <meta name="theme-color" content="#22380a">
+  <meta property="og:title" content="Kontakt Tømrer Hansen i Aarhus">
+  <meta property="og:description" content="Ring til Tømrer Hansen på 00 00 00 00, eller beskriv din opgave i formularen. Så aftaler vi en tid, hvor vi kan komme forbi i Aarhus eller omegn.">
+  <meta property="og:image" content="https://jepp7352.github.io/tomrer-hansen/billeder/deling.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="skrift/rokkitt.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tømrer Hansen","areaServed":"Aarhus","url":"https://jepp7352.github.io/tomrer-hansen/"}</script>
+</head>
+<body>
+<a class="spring" href="#indhold">Gå til indholdet</a>
+<p class="oeveside">Øveside: Tømrer Hansen er ikke et rigtigt firma. Telefon, e-mail og formular virker ikke.</p>
+
+<!-- TOP: logo, menu og telefon. Bliver stående, når man ruller. -->
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Tømrer Hansen, til forsiden"><small>Tømrer</small>Hansen</a>
+  <a class="knap" href="tel:+4500000000" aria-label="Ring 00 00 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>Ring</a>
+  <button class="menuknap" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Hovedmenu">
+    <ul>
+      <li><a href="ydelser.html">Ydelser</a>
+        <button class="fold" type="button" aria-expanded="false" aria-label="Vis alle ydelser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        <ul class="under">
+          <li><a href="nyt-tag.html">Nyt tag og tagreparation</a></li>
+          <li><a href="vinduer-og-doere.html">Vinduer og døre</a></li>
+          <li><a href="tilbygninger.html">Tilbygninger</a></li>
+          <li><a href="traeterrasser.html">Træterrasser</a></li>
+        </ul></li>
+      <li><a href="projekter.html">Projekter</a></li>
+      <li><a href="om-os.html">Om os</a></li>
+      <li><a href="priser-og-tilbud.html">Priser og tilbud</a></li>
+      <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="top-tlf" href="tel:+4500000000"><small>Ring til os</small><strong>00 00 00 00</strong></a>
+</header>
+
+<main id="indhold">
+  <section class="afsnit kontakt">
+    <div><h1>Kontakt</h1>
+      <p class="indledning" style="margin-top:1rem">Ring, eller beskriv din opgave. Så aftaler vi en tid, hvor vi kan komme forbi og se på den.</p>
+      <a class="nummer" href="tel:+4500000000">00 00 00 00</a>
+      <dl><div><dt>E-mail</dt><dd><a href="mailto:kontakt@example.com">kontakt@example.com</a></dd></div>
+      <div><dt>Adresse</dt><dd>Eksempelvej 1, 8000 Aarhus C</dd></div>
+      <div><dt>CVR</dt><dd>00000000</dd></div></dl></div>
+    <form class="formular" id="formular" novalidate>
+      <h2>Beskriv din opgave</h2>
+      <p>Kun navn og telefon skal udfyldes.</p>
+      <p class="demo">Formularen er en prøve og er ikke koblet til. Der bliver ikke sendt noget.</p>
+      <div class="felter">
+        <div><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required aria-describedby="navn-fejl" data-fejl="Skriv dit navn."><span class="fejl" id="navn-fejl"></span></div>
+        <div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required aria-describedby="telefon-fejl" data-fejl="Skriv dit telefonnummer."><span class="fejl" id="telefon-fejl"></span></div>
+        <div><label for="email">E-mail <small>(valgfrit)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="by">By <small>(valgfrit)</small></label><input id="by" name="by" autocomplete="address-level2"></div>
+        <div class="hel"><label for="opgave">Hvad handler det om? <small>(valgfrit)</small></label><select id="opgave" name="opgave"><option value="">Vælg, hvis du vil</option><option value="tag">Nyt tag og tagreparation</option><option value="vinduer">Vinduer og døre</option><option value="tilbygning">Tilbygninger</option><option value="terrasse">Træterrasser</option><option value="andet">Andet</option></select></div>
+        <div class="hel"><label for="beskrivelse">Beskrivelse <small>(valgfrit)</small></label><textarea id="beskrivelse" name="beskrivelse"></textarea></div>
+        <button class="knap" type="button">Prøv formularen</button>
+        <p class="demo svar hel" role="status" hidden></p>
+      </div>
+      <p style="margin-top:1rem"><a href="privatlivspolitik.html">Læs, hvad vi bruger dine oplysninger til</a></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="bund">
+  <div>
+    <h2>Tømrer Hansen</h2>
+    <p>Tag, vinduer, tilbygninger og terrasser i Aarhus og omegn.</p>
+    <p>Eksempelvej 1, 8000 Aarhus C<br>CVR 00000000</p>
+  </div>
+  <div>
+    <h2>Kontakt</h2>
+    <ul>
+      <li><a href="tel:+4500000000">00 00 00 00</a></li>
+      <li><a href="mailto:kontakt@example.com">kontakt@example.com</a></li>
+      <li><a href="privatlivspolitik.html">Privatlivspolitik</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Ydelser</h2>
+    <ul><li><a href="nyt-tag.html">Nyt tag og tagreparation</a></li><li><a href="vinduer-og-doere.html">Vinduer og døre</a></li><li><a href="tilbygninger.html">Tilbygninger</a></li><li><a href="traeterrasser.html">Træterrasser</a></li></ul>
+  </div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

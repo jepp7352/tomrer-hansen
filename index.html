@@ -1,148 +1,155 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-  <!-- <head> er information OM siden. Den ses ikke direkte, men browsere og Google læser den. -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tømrer Hansen | Tømrer i Aarhus</title>
-  <meta name="robots" content="noindex">
-  <meta name="description" content="Tømrer Hansen udfører tilbygninger, tagarbejde og nye vinduer i Aarhus og omegn. Ring for et gratis tilbud.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tømrer i Aarhus: tag, vinduer, tilbygning | Tømrer Hansen</title>
+  <meta name="description" content="Tømrer Hansen lægger tag, skifter vinduer og bygger tilbygninger og terrasser i Aarhus og omegn. Ring, eller beskriv din opgave. Et tilbud koster 0 kr.">
+  <meta name="robots" content="noindex"> <!-- fjernes ved lancering -->
+  <meta name="theme-color" content="#22380a">
+  <meta property="og:title" content="Tømrer i Aarhus: tag, vinduer, tilbygning | Tømrer Hansen">
+  <meta property="og:description" content="Tømrer Hansen lægger tag, skifter vinduer og bygger tilbygninger og terrasser i Aarhus og omegn. Ring, eller beskriv din opgave. Et tilbud koster 0 kr.">
+  <meta property="og:image" content="https://jepp7352.github.io/tomrer-hansen/billeder/deling.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="skrift/rokkitt.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tømrer Hansen","areaServed":"Aarhus","url":"https://jepp7352.github.io/tomrer-hansen/"}</script>
 </head>
 <body>
-<p class="oeveside">Øveside: Tømrer Hansen er ikke et rigtigt firma. Formularen, telefon og e-mail virker ikke. Billeder lavet med AI.</p>
+<a class="spring" href="#indhold">Gå til indholdet</a>
+<p class="oeveside">Øveside: Tømrer Hansen er ikke et rigtigt firma. Telefon, e-mail og formular virker ikke.</p>
 
-  <!-- HEADER: toppen af siden. Logo + navigation. -->
-  <header>
-    <a href="#" class="logo"><small>Tømrer</small> Hansen</a>
-    <nav>
-      <a href="#ydelser">Ydelser</a>
-      <a href="#projekter">Projekter</a>
-      <a href="#om">Om os</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </header>
-  <div class="tommestok" aria-hidden="true"></div>
+<!-- TOP: logo, menu og telefon. Bliver stående, når man ruller. -->
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Tømrer Hansen, til forsiden"><small>Tømrer</small>Hansen</a>
+  <a class="knap" href="tel:+4500000000" aria-label="Ring 00 00 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>Ring</a>
+  <button class="menuknap" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Hovedmenu">
+    <ul>
+      <li><a href="ydelser.html">Ydelser</a>
+        <button class="fold" type="button" aria-expanded="false" aria-label="Vis alle ydelser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        <ul class="under">
+          <li><a href="nyt-tag.html">Nyt tag og tagreparation</a></li>
+          <li><a href="vinduer-og-doere.html">Vinduer og døre</a></li>
+          <li><a href="tilbygninger.html">Tilbygninger</a></li>
+          <li><a href="traeterrasser.html">Træterrasser</a></li>
+        </ul></li>
+      <li><a href="projekter.html">Projekter</a></li>
+      <li><a href="om-os.html">Om os</a></li>
+      <li><a href="priser-og-tilbud.html">Priser og tilbud</a></li>
+      <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </nav>
+  <a class="top-tlf" href="tel:+4500000000"><small>Ring til os</small><strong>00 00 00 00</strong></a>
+</header>
 
-  <!-- MAIN: selve indholdet. Der må kun være én <main> per side. -->
-  <main>
+<main id="indhold">
+  <!-- VELKOMST: hvad, hvor og hvordan man får fat i os -->
+  <section class="velkomst">
+    <figure class="foto">
+      <img src="billeder/tilbygning-1400.webp" srcset="billeder/tilbygning-800.webp 800w, billeder/tilbygning-1400.webp 1400w, billeder/tilbygning-2000.webp 2000w, billeder/tilbygning-2600.webp 2600w" sizes="(min-width:48rem) max(66vw, 74rem), max(100vw, 29rem)" width="1600" height="900" fetchpriority="high" alt="Hvidt murstenshus med en tilbygning i træ og store vinduer ud mod haven">
+      <span class="maerke">Eksempelbillede (AI)</span><figcaption class="billedtekst">Tilbygning i Risskov, 35 m²</figcaption>
+    </figure>
+    <div class="gavl moerk">
+      <h1>Tømrer i Aarhus til tag, vinduer og tilbygninger</h1>
+      <p>Vi er tre faste tømrere med over 20 års erfaring. Et tilbud koster 0 kr.</p>
+      <div class="knapper">
+        <a class="knap" href="tel:+4500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>Ring 00 00 00 00</a>
+        <a class="knap aaben" href="kontakt.html#formular">Beskriv din opgave</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- HERO: det første kunden ser. Skal svare på: Hvem er I? Hvad laver I? Hvad gør jeg nu? -->
-    <section class="hero">
-  <div class="hero-tekst">
-    <h1>Solidt tømrerarbejde i&nbsp;Aarhus</h1>
-    <p>Tilbygninger, tag og vinduer. Over 20 års erfaring.</p>
-    <a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a>
+  <!-- HUSET: tegningen og listen fører til de samme fire sider -->
+  <section class="afsnit husvalg">
+    <div class="husvalg-tekst"><h2>Hvad skal laves på dit hus?</h2><p>Tryk på den del af huset, det handler om. Så kan du læse, hvordan opgaven foregår, og hvad der påvirker prisen.</p></div>
+    <svg class="hus" viewBox="30 40 690 408" role="group" aria-label="Tegning af et hus. Vælg den del, opgaven handler om."><path class="del" d="M30 380H440M655 380H720" style="fill:none"/><a href="traeterrasser.html" data-del="terrasse" aria-label="Træterrasser"><path class="del" pathLength="1" d="M446 380h206l44 62H414z"/><path class="fin" d="M441 390H659"/><path class="fin" d="M435 401H667"/><path class="fin" d="M429 413H675"/><path class="fin" d="M422 427H685"/><path class="bag" d="M492 392h124v38H492z"/><text x="554" y="422">Terrasse</text></a><a href="nyt-tag.html" data-del="tag" aria-label="Nyt tag og tagreparation"><path class="del" pathLength="1" d="M322 88V48h40v40z"/><path class="del" pathLength="1" d="M50 205 80 85h340l30 120z"/><path class="fin" d="M74 109H426"/><path class="fin" d="M68 133H432"/><path class="fin" d="M62 157H438"/><path class="fin" d="M56 181H444"/><path class="bag" d="M206 126h88v42h-88z"/><text x="250" y="158">Tag</text></a><a href="vinduer-og-doere.html" data-del="vinduer" aria-label="Vinduer og døre"><path class="del mur" pathLength="1" d="M72 205h358v175H72z"/><path class="rude" pathLength="1" d="M96 232h92v72h-92z"/><path class="fin" style="opacity:1;stroke-width:3" d="M142 232v72M96 256h92"/><path class="rude" pathLength="1" d="M212 232h92v72h-92z"/><path class="fin" style="opacity:1;stroke-width:3" d="M258 232v72M212 256h92"/><path class="rude" pathLength="1" d="M340 240h62v140h-62z"/><path class="fin" style="opacity:1;stroke-width:3" d="M352 252h38v44h-38z"/><text style="fill:var(--groen)" x="206" y="350">Vinduer og døre</text></a><a href="tilbygninger.html" data-del="tilbygning" aria-label="Tilbygninger"><path class="del" pathLength="1" d="M430 232h220v148H430z"/><path class="fin" d="M446 232v56"/><path class="fin" d="M462 232v56"/><path class="fin" d="M478 232v56"/><path class="fin" d="M494 232v56"/><path class="fin" d="M510 232v56"/><path class="fin" d="M526 232v56"/><path class="fin" d="M542 232v56"/><path class="fin" d="M558 232v56"/><path class="fin" d="M574 232v56"/><path class="fin" d="M590 232v56"/><path class="fin" d="M606 232v56"/><path class="fin" d="M622 232v56"/><path class="fin" d="M638 232v56"/><path class="fin" d="M446 288v92"/><path class="fin" d="M634 288v92"/><path class="del" pathLength="1" d="M424 218h232v14H424z"/><path class="rude" pathLength="1" d="M462 288h156v92H462z"/><path class="fin" style="opacity:1;stroke-width:3" d="M514 288v92M566 288v92"/><path class="bag" d="M466 238h148v42H466z"/><text x="540" y="270">Tilbygning</text></a></svg>
+    <ul class="husliste">
+      <li><a href="nyt-tag.html" data-del="tag"><strong>Nyt tag og tagreparation</strong><span>Nyt tag, reparation og efterisolering.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="vinduer-og-doere.html" data-del="vinduer"><strong>Vinduer og døre</strong><span>Udskiftning og montering af nye, energivenlige vinduer og døre.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="tilbygninger.html" data-del="tilbygning"><strong>Tilbygninger</strong><span>Mere plads til familien, fra tegning til færdigt byggeri.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="traeterrasser.html" data-del="terrasse"><strong>Træterrasser</strong><span>Terrasse i træ, bygget til huset og haven.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </section>
+
+  <!-- PROJEKTER -->
+  <section class="afsnit lys">
+    <div class="hoved"><h2>Udvalgte projekter</h2><a class="videre" href="projekter.html">Se alle projekter</a></div>
+    <div class="udvalgte">
+    <a class="projektkort" href="projekter.html#tag-viby">
+      <span class="foto">
+      <img src="billeder/tag-1400.webp" srcset="billeder/tag-800.webp 800w, billeder/tag-1400.webp 1400w, billeder/tag-2000.webp 2000w, billeder/tag-2600.webp 2600w" sizes="(min-width:48rem) 74rem, 112vw" width="1000" height="562" loading="lazy" alt="To tømrere med hjelm og sele lægger mørkt tagpap på et rødt træhus">
+      <span class="maerke">Eksempelbillede (AI)</span>
+    </span>
+      <h3>Nyt tag i Viby</h3><p>Nyt tagpap på et rødt træhus.</p></a>
+    <a class="projektkort" href="projekter.html#vinduer-hoejbjerg">
+      <span class="foto">
+      <img src="billeder/vinduer-1400.webp" srcset="billeder/vinduer-800.webp 800w, billeder/vinduer-1400.webp 1400w, billeder/vinduer-2000.webp 2000w, billeder/vinduer-2600.webp 2600w" sizes="(min-width:48rem) 40vw, 112vw" width="1000" height="562" loading="lazy" alt="Tømrer monterer et hvidt vindue i en rød murstensvæg">
+      <span class="maerke">Eksempelbillede (AI)</span>
+    </span>
+      <h3>Nye vinduer i Højbjerg</h3><p>Hvide vinduer i et murstenshus.</p></a>
+    <a class="projektkort" href="projekter.html#terrasse-lystrup">
+      <span class="foto">
+      <img src="billeder/terrasse-1400.webp" srcset="billeder/terrasse-800.webp 800w, billeder/terrasse-1400.webp 1400w, billeder/terrasse-2000.webp 2000w, billeder/terrasse-2600.webp 2600w" sizes="(min-width:48rem) 40vw, 112vw" width="1000" height="562" loading="lazy" alt="Træterrasse med havebord og stole ved solnedgang">
+      <span class="maerke">Eksempelbillede (AI)</span>
+    </span>
+      <h3>Træterrasse i Lystrup</h3><p>Plads til bord og stole i haven.</p></a>
+    </div>
+  </section>
+
+  <!-- OM OS, kort -->
+  <section class="folk moerk">
+    <figure class="foto">
+      <img src="billeder/tomrer-1400.webp" srcset="billeder/tomrer-800.webp 800w, billeder/tomrer-1400.webp 1400w, billeder/tomrer-2000.webp 2000w, billeder/tomrer-2600.webp 2600w" sizes="(min-width:60rem) max(50vw, 84rem), max(100vw, 32rem)" width="1600" height="904" loading="lazy" alt="Tømrer måler en kraftig bjælke op i et træhus under opførelse">
+      <span class="maerke">Eksempelbillede (AI)</span>
+    </figure>
+    <div class="folk-tekst">
+      <h2>Den samme tømrer hele vejen</h2>
+      <p>Du taler med den samme tømrer fra første besøg, til den sidste skrue sidder.</p>
+      <ul class="loefter">
+        <li><strong>Du kender prisen på forhånd</strong>Vi aftaler den, før vi går i gang.</li>
+        <li><strong>Vi siger til</strong>Hvis noget ændrer sig undervejs, hører du det fra os.</li>
+        <li><strong>Vi rydder op hver dag</strong>Du skal kunne bo i huset imens.</li>
+      </ul>
+      <p style="margin-top:1rem"><a class="videre" href="om-os.html">Læs mere om os</a></p>
+    </div>
+  </section>
+
+  <!-- SÅDAN FOREGÅR DET -->
+  <section class="afsnit">
+    <h2>Fra første opkald til færdigt arbejde</h2>
+    <ol class="trin vandret"><li><h3>Du ringer eller skriver</h3><p>Fortæl kort, hvad det drejer sig om, og hvor huset ligger.</p></li><li><h3>Vi kommer forbi</h3><p>Vi aftaler en tid og ser på opgaven sammen med dig.</p></li><li><h3>Du får en pris</h3><p>Et tilbud koster 0 kr. Du kender prisen, før vi går i gang.</p></li><li><h3>Vi går i gang</h3><p>Du har den samme tømrer hele vejen, og vi rydder op hver dag.</p></li></ol>
+  </section>
+
+  <!-- KONTAKT: samme afslutning på alle sider -->
+  <section class="ringop moerk">
+    <h2>Ring, eller beskriv din opgave</h2>
+    <p>Så aftaler vi en tid, hvor vi kan komme forbi og se på den.</p>
+    <a class="nummer" href="tel:+4500000000">00 00 00 00</a>
+    <div class="knapper"><a class="knap" href="kontakt.html#formular">Beskriv din opgave</a></div>
+  </section>
+</main>
+
+<footer class="bund">
+  <div>
+    <h2>Tømrer Hansen</h2>
+    <p>Tag, vinduer, tilbygninger og terrasser i Aarhus og omegn.</p>
+    <p>Eksempelvej 1, 8000 Aarhus C<br>CVR 00000000</p>
   </div>
-  <img class="hero-foto" src="billeder/hero.jpg" width="1600" height="900" alt="Tømrer Hansen der måler op i et byggeprojekt af et træhus ned til en sø.">
-</section>
-
-    <section id="ydelser">
-      <h2>Det kan vi hjælpe med</h2>
-      <ol class="ydelser">
-  <li><h3>Tilbygninger</h3><p>Mere plads til familien, fra tegning til færdigt byggeri.</p></li>
-  <li><h3>Tagarbejde</h3><p>Nyt tag, reparationer og efterisolering.</p></li>
-  <li><h3>Vinduer og døre</h3><p>Udskiftning og montering af energivenlige vinduer.</p></li>
-</ol>
-    </section>
-
-    <!-- LEKTION 4: GALLERI MED BILLEDER
-         <img> har ingen slut-tag. De vigtige attributter:
-           src     = hvor billedet ligger (her: mappen "billeder")
-           alt     = beskrivelse til blinde og til Google. Beskriv hvad man SER.
-           width/height = billedets format, så siden ikke "hopper" mens det loader
-           loading="lazy" = hent først billedet når brugeren scroller hen til det
-         Rigtige kunder: brug JPG/WebP-fotos, max ca. 200 KB pr. billede. -->
-    <section id="projekter">
-      <h2>Udvalgte projekter</h2>
-      <div class="galleri">
-  <figure class="projekt stor">
-    <img class="billede" src="billeder/tilbygning.jpg" width="1600" height="900" loading="lazy" alt="Hvidt murstenshus med en ny tilbygning i træ og store vinduer ud mod haven">
-    <figcaption>Tilbygning i Risskov, 35 m²</figcaption>
-  </figure>
-  <figure class="projekt">
-    <img class="billede" src="billeder/tag.jpg" width="1000" height="562" loading="lazy" alt="To tømrere med hjelm og sele lægger nyt mørkegråt tag på et rødt træhus">
-    <figcaption>Nyt tag i Viby</figcaption>
-  </figure>
-  <figure class="projekt">
-    <img class="billede" src="billeder/vinduer.jpg" width="1000" height="562" loading="lazy" alt="Tømrer monterer et hvidt vindue i en rød murstensvæg">
-    <figcaption>Vinduer i Højbjerg</figcaption>
-  </figure>
-  <figure class="projekt">
-    <img class="billede" src="billeder/terrasse.jpg" width="1000" height="562" loading="lazy" alt="Ny træterrasse med havebord og stole ved solnedgang">
-    <figcaption>Terrasse i Lystrup</figcaption>
-  </figure>
-</div>
-    </section>
-
-   <section id="om">
-  <div class="om-tekst">
-    <h2>Om Tømrer Hansen</h2>
-    <p>Vi er et lille firma med tre faste tømrere. Du taler med den samme tømrer fra første besøg, til den sidste skrue sidder.</p>
-    <p>Det er dit hjem, vi arbejder i. Derfor kommer vi til tiden, siger til, hvis noget ændrer sig, og rydder op efter os hver dag.</p>
+  <div>
+    <h2>Kontakt</h2>
+    <ul>
+      <li><a href="tel:+4500000000">00 00 00 00</a></li>
+      <li><a href="mailto:kontakt@example.com">kontakt@example.com</a></li>
+      <li><a href="privatlivspolitik.html">Privatlivspolitik</a></li>
+    </ul>
   </div>
-  <ul class="loefter">
-    <li><strong>Én fast tømrer</strong> Du ved altid, hvem du skal ringe til.</li>
-    <li><strong>En aftalt pris</strong> Du kender prisen, før vi går i gang.</li>
-    <li><strong>Ryddet op hver dag</strong> Du skal kunne bo i huset imens.</li>
-  </ul>
-  <dl class="fakta">
-    <div><dt>års erfaring</dt><dd>20+</dd></div>
-    <div><dt>faste tømrere</dt><dd>3</dd></div>
-    <div><dt>for et tilbud</dt><dd>0 kr.</dd></div>
-  </dl>
-</section>
-
-    <section id="kontakt">
-     <div class="kontakt-info">
-  <h2>Kontakt os</h2>
-  <p>Ring, eller beskriv din opgave her på siden. Så aftaler vi en tid, hvor vi kan komme forbi og se på den.</p>
-  <p><a href="tel:+4500000000" class="knap">Ring 00 00 00 00</a></p>
-  <p><a href="mailto:kontakt@example.com" class="knap">kontakt@example.com</a></p>
-</div>
-
-      <!-- LEKTION 5: KONTAKTFORMULAR
-           <form>   = selve formularen. action = hvor data sendes hen (vi sætter det op i lektion 14).
-           <label>  = teksten over feltet. for="navn" kobler den til feltet med id="navn".
-                      Klik på teksten → markøren hopper ind i feltet. Skærmlæsere læser den op.
-           <input>  = et felt. type bestemmer HVILKET slags felt (og hvilket tastatur mobilen viser).
-           name     = navnet feltet får, når data sendes. Uden name bliver feltet IKKE sendt.
-           required = feltet skal udfyldes, ellers stopper browseren og viser en besked. -->
-      <form class="kontaktformular" action="#" method="post">
-        <h3>Eller beskriv din opgave</h3>
-
-        <div class="felt">
-          <label for="navn">Navn</label>
-          <input type="text" id="navn" name="navn" autocomplete="name" required>
-        </div>
-
-        <div class="felt">
-          <label for="telefon">Telefon</label>
-          <input type="tel" id="telefon" name="telefon" autocomplete="tel" required>
-        </div>
-        <div class="felt">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-        <div class="felt">
-          <label for="beskrivelse">Beskrivelse</label>
-          <textarea id="beskrivelse" name="beskrivelse"></textarea>
-        </div>
-
-        <button type="button" class="knap">Send forespørgsel</button>
-      </form>
-    </section>
-
-  </main>
-
-  <footer>
-  <p><strong>Tømrer Hansen</strong><br>Tilbygninger, tag og vinduer i Aarhus</p>
- <div class="footer-ikoner">
-  <a href="tel:+4500000000" aria-label="Ring til 00 00 00 00" title="Ring til 00 00 00 00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></a>
-  <a href="mailto:kontakt@example.com" aria-label="Skriv til kontakt@example.com" title="Skriv til kontakt@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg></a>
-</div>
-  <p>CVR 00000000<br>&copy; 2026 Tømrer Hansen</p>
+  <div>
+    <h2>Ydelser</h2>
+    <ul><li><a href="nyt-tag.html">Nyt tag og tagreparation</a></li><li><a href="vinduer-og-doere.html">Vinduer og døre</a></li><li><a href="tilbygninger.html">Tilbygninger</a></li><li><a href="traeterrasser.html">Træterrasser</a></li></ul>
+  </div>
 </footer>
-
+<script src="script.js" defer></script>
 </body>
 </html>
